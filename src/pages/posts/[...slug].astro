@@ -3,6 +3,9 @@ import { type CollectionEntry, getCollection, render } from "astro:content";
 import type { MarkdownHeading } from "astro";
 import Prose from "@/components/Prose.astro";
 import MarkdownPostLayout from "../../layouts/MarkdownPostLayout.astro";
+
+export const prerender = true;
+
 export async function getStaticPaths() {
   const posts = await getCollection("posts");
 

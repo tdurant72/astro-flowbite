@@ -44,6 +44,10 @@
         {
           "title": "Small Business SEO & AEO",
           "href": "/services/small-business-seo-aeo"
+        },
+        {
+          "title": "Website Builder Customization",
+          "href": "/services/website-builder-customization"
         }
       ]
     },
@@ -136,6 +140,9 @@
       "Generative Engine Optimization",
       "Answer Engine Optimization (AEO)",
       "Local SEO",
+      "Website Builder Customization",
+      "GoDaddy Airo Customization",
+      "Service Area Page Architecture",
       "Google Business Profile Optimization",
       "Entity Schema Architecture",
       "Information Gain SEO",
@@ -197,6 +204,14 @@
             "@type": "Service",
             "name": "Small Business SEO & AI Search Optimization (AEO)",
             "description": "Local search grounding, entity schema fortification, and generative AI search optimization to move local businesses from invisible to indispensable."
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Website Builder Customization & Rebuild",
+            "description": "Customizing, expanding, or rebuilding generic GoDaddy Airo, Wix, and Squarespace starter sites for small service-based businesses to earn visibility in Google Search, Google Maps, and AI search."
           }
         }
       ]

@@ -11,7 +11,7 @@ Sublime UX architects digital infrastructure for organizations where the stakes 
 A proprietary three-phase system designed to move an organization from digital obscurity to mission-critical acceleration.
 
 ### Phase 01: Visibility (GEO & Information Gain)
-We architect for **Information Gain**—a metric used by advanced AI models (ChatGPT, Claude, Gemini) to prioritize content that provides unique, non-derivative value.
+We architect for **Information Gain**: a metric used by advanced AI models (ChatGPT, Claude, Gemini) to prioritize content that provides unique, non-derivative value.
 - **Entity Alignment**: We ensure your organization is the "Grounding Signal" for AI search results in your sector.
 - **Authority Engineering**: Moving from keyword-based SEO to Entity-Based Authority.
 
@@ -43,6 +43,17 @@ A specialized framework tailored for master craftsmen, contractors, and regional
 
 ---
 
+## Website Builder Customization & Rebuild (Small Service Businesses)
+Tailored service for small service-based businesses outgrowing generic 5-page GoDaddy Airo, Wix, or Squarespace starter sites:
+- **Entry: Search & AI Visibility Audit ($250 to $500 est.)**: Review of speed, mobile UX, missing SEO/schema, and AI visibility with a plain-English report.
+- **Tier 1: Website Builder Tune-Up ($750 to $1,250 est.)**: Copy rewrite, answer-first FAQs, header/meta updates, supported schema/HTML embeds, and Google Business Profile optimization inside the existing login.
+- **Tier 2: Custom Search & AI Rebuild ($2,500 to $5,000 est.)**: Custom Astro rebuild with dedicated service pages, service-area pages, custom schema on every page, call/form tracking, GBP overhaul, and optional CMS dashboard connection.
+- **Tier 3: Ongoing Growth & AEO Retainer ($750 to $1,500/mo est.)**: Continuous site improvements, 2 to 4 new local/project pages per month, Google Business Profile management, review workflows, and search/AI visibility tracking.
+- **Note**: All pricing figures are estimates; exact quotes depend on platform, scope, and service areas.
+- **Proof (`precise-outdoor.com`)**: Rebuilt from a simple 5-page GoDaddy Airo site with no real SEO and no schema to about 40 structured pages (11 service pages, 8 service-area pages, custom schema on every page). Ongoing retainer for continuous site improvements and Google Business Profile management.
+
+---
+
 ## Technical Specifications
 - **Stack**: Astro, React, Node.js, Tailwind CSS
 - **Frameworks**: V2V (Visibility-to-Velocity) Framework & Small Business Search Velocity Protocol
@@ -52,6 +63,7 @@ A specialized framework tailored for master craftsmen, contractors, and regional
 ## Core Technical Links
 - Home: https://www.sublimeux.com
 - Small Business SEO & AEO: https://www.sublimeux.com/services/small-business-seo-aeo
+- Website Builder Customization: https://www.sublimeux.com/services/website-builder-customization
 - V2V Framework Details: https://www.sublimeux.com/services/V2VFramework
 - Technical Audits: https://www.sublimeux.com/services/HighStakesAudit
 - Content Blueprint: https://www.sublimeux.com/services/ContentBlueprint

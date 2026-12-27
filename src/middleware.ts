@@ -2,7 +2,9 @@ import { defineMiddleware } from "astro:middleware";
 
 export const onRequest = defineMiddleware(async (context, next) => {
   const response = await next();
-  
+
+  if (context.isPrerendered) return response;
+
   // Check for Accept: text/markdown
   const acceptHeader = context.request.headers.get("Accept") || "";
   

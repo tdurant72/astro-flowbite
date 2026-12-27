@@ -1,0 +1,1099 @@
+---
+import {
+  ArrowRight,
+  CircleCheck,
+  Sparkles,
+  MapPin,
+  Layers,
+  ShieldCheck,
+  Wrench,
+  Bot,
+  Award,
+  ChevronDown,
+  ExternalLink,
+  Info,
+} from "@lucide/astro";
+import { Image } from "astro:assets";
+import Layout from "@/layouts/Layout.astro";
+import preciseOutdoorImg from "@/assets/images/precise-outdoor.webp";
+
+const pricingTiers = [
+  {
+    badge: "Entry Offer",
+    name: "Search & AI Visibility Audit",
+    price: "$250 to $500",
+    cadence: "One-time estimate",
+    bestFor:
+      "Owners who want clear, straight answers before committing to changes.",
+    highlight: false,
+    ctaText: "Request Your Audit",
+    ctaHref: "/#contact-us",
+    deliverables: [
+      "Technical review of your GoDaddy Airo, Wix, or Squarespace site",
+      "Speed, mobile layout, and crawlability check",
+      "Missing SEO, schema, and service-page gap analysis",
+      "Plain-English report showing why local competitors appear first",
+    ],
+  },
+  {
+    badge: "Tier 1",
+    name: "Website Builder Tune-Up",
+    price: "$750 to $1,250",
+    cadence: "One-time estimate",
+    bestFor:
+      "Owners who want to keep their existing builder login and editing comfort.",
+    highlight: false,
+    ctaText: "Ask About a Tune-Up",
+    ctaHref: "/#contact-us",
+    deliverables: [
+      "Service-focused copy rewrite built for real local searches",
+      "Answer-first FAQ blocks for Google and AI search engines",
+      "Page titles, meta descriptions, and clean heading fixes",
+      "Custom HTML/schema embeds (where the platform supports them)",
+      "Full Google Business Profile optimization and alignment",
+    ],
+  },
+  {
+    badge: "Tier 2 (Most Popular)",
+    name: "Custom Search & AI Rebuild",
+    price: "$2,500 to $5,000",
+    cadence: "One-time estimate",
+    bestFor:
+      "Small service businesses ready to outgrow a thin 5-page template and win across multiple towns.",
+    highlight: true,
+    ctaText: "Plan Your Rebuild",
+    ctaHref: "/#contact-us",
+    deliverables: [
+      "Full custom rebuild on a fast, search-ready foundation",
+      "Dedicated pages for each core service and surrounding service area",
+      "Custom structured schema built into every single page",
+      "Optional easy-to-use CMS dashboard so you still edit text, photos, and updates yourself",
+      "Google Business Profile overhaul plus call and form tracking",
+    ],
+  },
+  {
+    badge: "Tier 3",
+    name: "Ongoing Growth & AEO Retainer",
+    price: "$750 to $1,500",
+    cadence: "Per month estimate",
+    bestFor:
+      "Tier 1 or Tier 2 clients who want steady calls and compounding local visibility.",
+    highlight: false,
+    ctaText: "Explore Monthly Support",
+    ctaHref: "/#contact-us",
+    deliverables: [
+      "2 to 4 new local, service, or project showcase pages each month",
+      "Ongoing Google Business Profile updates, photos, and management",
+      "Practical review request workflow to build local trust",
+      "Monthly search, Maps, and AI-citation visibility tracking",
+    ],
+  },
+];
+
+const faqs = [
+  {
+    question:
+      "Can you customize my existing GoDaddy Airo, Wix, or Squarespace site without rebuilding it?",
+    answer:
+      "Yes. If you want to keep your current login and make quick edits yourself, our Website Builder Tune-Up optimizes your copy, headings, FAQ answers, supported schema embeds, and Google Business Profile directly inside your existing site. You keep control without starting from scratch.",
+  },
+  {
+    question: "What are the limits of customizing a GoDaddy Airo website?",
+    answer:
+      "GoDaddy Websites + Marketing and Airo run on a closed platform. That means we cannot change server headers, deep crawl settings, or the core page code behind the scenes, and custom code is limited to embed blocks. We are upfront about those limits before you spend a dollar. If you later outgrow them in a competitive market, your Tune-Up work still gives us a head start on a custom rebuild.",
+  },
+  {
+    question:
+      "If I upgrade to a custom website, can I still edit my own text and photos?",
+    answer:
+      "Yes. A lot of owners stick with starter builders because they do not want to call a developer just to swap a photo or update a phone number. On custom rebuilds, we can connect your site to a clean, easy-to-use CMS dashboard so you keep everyday control without risking your page speed or search structure.",
+  },
+  {
+    question: "Why do I need separate service pages and service-area pages?",
+    answer:
+      "A single generic services page forces Google and AI search tools to guess which specific jobs you handle and which towns you cover. Dedicated service pages and service-area pages give each job and each city its own clear answer, just like our rebuild for Precise Outdoor moved from 5 starter pages to around 40 structured pages.",
+  },
+  {
+    question: "How accurate are the prices listed on this page?",
+    answer:
+      "Every price range shown on this page is an estimate based on typical small service business scopes. Your final quote depends on your current platform, how many services and service areas you want to target, whether you want a CMS dashboard connected, and how fast you want to grow.",
+  },
+  {
+    question: "Do you also manage Google Business Profiles after launch?",
+    answer:
+      "Yes. Your website and your Google Business Profile should tell the exact same story about what you do and where you work. On our monthly retainer, we continuously improve your site and actively manage your Google Business Profile, just as we do for Precise Outdoor.",
+  },
+];
+
+const jsonLd = {
+  type: "Service",
+  "@id":
+    "https://www.sublimeux.com/services/website-builder-customization#service",
+  name: "Website Builder Customization & Rebuild for Small Service Businesses",
+  serviceType: "Website Builder Customization and Rebuild",
+  description:
+    "Customize, expand, or rebuild generic GoDaddy Airo, Wix, and Squarespace starter sites into fast, search-ready websites with dedicated service pages, service-area pages, custom schema, and optional CMS editing.",
+  provider: {
+    "@type": "ProfessionalService",
+    "@id": "https://www.sublimeux.com/#organization",
+    name: "Sublime UX",
+    url: "https://www.sublimeux.com",
+    telephone: "(336) 517-7923",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Greensboro",
+      addressRegion: "NC",
+      postalCode: "27405",
+    },
+  },
+  areaServed: [
+    {
+      "@type": "City",
+      name: "Greensboro",
+      sameAs: "https://en.wikipedia.org/wiki/Greensboro,_North_Carolina",
+    },
+    {
+      "@type": "AdministrativeArea",
+      name: "Piedmont Triad",
+      sameAs: "https://en.wikipedia.org/wiki/Piedmont_Triad",
+    },
+    {
+      "@type": "State",
+      name: "North Carolina",
+    },
+    {
+      "@type": "Country",
+      name: "United States",
+    },
+  ],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Website Builder Customization Offers (Estimated Pricing)",
+    itemListElement: [
+      {
+        "@type": "Offer",
+        name: "Search & AI Visibility Audit (Estimate)",
+        priceSpecification: {
+          "@type": "PriceSpecification",
+          priceCurrency: "USD",
+          minPrice: 250,
+          maxPrice: 500,
+        },
+        itemOffered: {
+          "@type": "Service",
+          name: "Search & AI Visibility Audit",
+          description:
+            "Technical SEO, mobile UX, schema gap, and AI visibility review of an existing DIY or AI-built website.",
+        },
+      },
+      {
+        "@type": "Offer",
+        name: "Website Builder Tune-Up (Estimate)",
+        priceSpecification: {
+          "@type": "PriceSpecification",
+          priceCurrency: "USD",
+          minPrice: 750,
+          maxPrice: 1250,
+        },
+        itemOffered: {
+          "@type": "Service",
+          name: "Website Builder Tune-Up",
+          description:
+            "On-page copy rewrite, answer-first FAQ blocks, supported schema embeds, and Google Business Profile optimization inside an existing GoDaddy Airo, Wix, or Squarespace site.",
+        },
+      },
+      {
+        "@type": "Offer",
+        name: "Custom Search & AI Rebuild (Estimate)",
+        priceSpecification: {
+          "@type": "PriceSpecification",
+          priceCurrency: "USD",
+          minPrice: 2500,
+          maxPrice: 5000,
+        },
+        itemOffered: {
+          "@type": "Service",
+          name: "Custom Search & AI Rebuild",
+          description:
+            "Custom Astro rebuild with dedicated service pages, service-area pages, custom schema on every page, Google Business Profile alignment, and optional CMS connection.",
+        },
+      },
+      {
+        "@type": "Offer",
+        name: "Ongoing Growth & AEO Retainer (Monthly Estimate)",
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          priceCurrency: "USD",
+          minPrice: 750,
+          maxPrice: 1500,
+          unitText: "MONTH",
+        },
+        itemOffered: {
+          "@type": "Service",
+          name: "Ongoing Growth & AEO Retainer",
+          description:
+            "Monthly site improvements, new service and location pages, Google Business Profile management, review workflows, and search/AI visibility tracking.",
+        },
+      },
+    ],
+  },
+  faq: faqs,
+  keywords:
+    "website builder customization, customize GoDaddy Airo website, upgrade Wix site SEO, Squarespace SEO customization, small service business website rebuild, local service area pages, custom schema markup",
+};
+---
+
+<Layout
+  title="Website Builder Customization | GoDaddy Airo, Wix & Squarespace | Sublime UX"
+  description="Turn a thin 5-page GoDaddy Airo, Wix, or Squarespace starter site into a website customers actually find in Google Search, Google Maps, and AI answers. See estimated pricing and our Precise Outdoor rebuild."
+  image={preciseOutdoorImg.src}
+  frontmatter={{ schema: jsonLd }}
+>
+  <div
+    class="pt-20 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100"
+  >
+    {/* 1. Hero Section: The Guide */}
+    <section
+      class="relative min-h-[85vh] flex items-center overflow-hidden bg-slate-900 text-white"
+    >
+      <div
+        class="absolute inset-0 bg-grid-pattern opacity-10 pointer-events-none"
+      >
+      </div>
+
+      <div
+        class="max-w-7xl mx-auto px-6 w-full grid lg:grid-cols-12 gap-12 lg:gap-16 items-center z-10 py-16 md:py-24"
+      >
+        <div
+          class="lg:col-span-7 space-y-8"
+          data-aos="fade-right"
+          data-aos-duration="900"
+        >
+          <div
+            class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-teal/10 border border-brand-teal/30 text-brand-teal text-xs font-mono tracking-widest uppercase"
+          >
+            <Sparkles class="w-3.5 h-3.5" />
+            <span>GoDaddy Airo, Wix &amp; Squarespace Customization</span>
+          </div>
+
+          <h1
+            class="font-serif text-4xl sm:text-5xl lg:text-6xl leading-[1.12] tracking-tight text-balance text-white"
+          >
+            Turn Your Starter Website Builder Into a Site <span
+              class="text-brand-teal italic font-light"
+              >Customers Actually Find.</span
+            >
+          </h1>
+
+          <p
+            class="font-sans text-lg md:text-xl text-slate-300 font-light leading-relaxed max-w-2xl text-balance"
+          >
+            You did the smart thing by getting your service business online
+            fast. Now the frustrating part hits: a generic 5-page AI builder
+            site looks fine as a brochure, yet leaves your hard-earned
+            reputation invisible on page 7. We help you move from invisible to
+            indispensable by customizing your existing builder site or
+            rebuilding it with room to grow, while letting you keep control.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-4 pt-2">
+            <a
+              href="/#contact-us"
+              class="inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-brand-teal text-slate-950 font-medium text-base hover:bg-brand-teal/90 transition-all duration-200 shadow-lg shadow-brand-teal/20 group"
+            >
+              <span>Request a Visibility Audit</span>
+              <ArrowRight
+                class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform"
+              />
+            </a>
+            <a
+              href="#packages"
+              class="inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-slate-800 text-white font-medium text-base border border-slate-700 hover:bg-slate-700/80 transition-all duration-200"
+            >
+              Compare Options &amp; Pricing
+            </a>
+          </div>
+
+          <div
+            class="grid grid-cols-3 gap-6 pt-6 border-t border-slate-800/80 text-slate-300"
+          >
+            <div>
+              <div class="text-2xl md:text-3xl font-bold font-serif text-white">
+                5 to ~40
+              </div>
+              <div class="text-xs text-slate-400 mt-1">
+                Pages Built for Precise Outdoor
+              </div>
+            </div>
+            <div>
+              <div
+                class="text-2xl md:text-3xl font-bold font-serif text-brand-teal"
+              >
+                11 + 8
+              </div>
+              <div class="text-xs text-slate-400 mt-1">
+                Service &amp; Service-Area Pages
+              </div>
+            </div>
+            <div>
+              <div class="text-2xl md:text-3xl font-bold font-serif text-white">
+                100%
+              </div>
+              <div class="text-xs text-slate-400 mt-1">
+                Custom Schema Per Page
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Hero Proof Visual: Precise Outdoor */}
+        <div
+          class="lg:col-span-5"
+          data-aos="fade-left"
+          data-aos-duration="900"
+          data-aos-delay="200"
+        >
+          <div
+            class="relative mx-auto max-w-md lg:max-w-none rounded-2xl bg-slate-800/90 border border-slate-700 p-3 shadow-2xl overflow-hidden backdrop-blur-sm"
+          >
+            <div
+              class="relative rounded-xl overflow-hidden aspect-[4/3] bg-slate-900"
+            >
+              <Image
+                src={preciseOutdoorImg}
+                alt="Precise Outdoor project showcase rebuilt from a GoDaddy Airo starter site"
+                class="w-full h-full object-cover object-center transform hover:scale-105 transition-transform duration-700"
+                widths={[400, 600, 800]}
+                sizes="(max-width: 768px) 100vw, 500px"
+                loading="eager"
+                fetchpriority="high"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent pointer-events-none"
+              >
+              </div>
+
+              <div
+                class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs bg-slate-900/90 backdrop-blur-md px-3.5 py-2.5 rounded-lg border border-slate-700/80 text-white"
+              >
+                <span class="font-medium">GoDaddy Airo Rebuild</span>
+                <span class="text-brand-teal font-mono font-medium">
+                  Active Retainer
+                </span>
+              </div>
+            </div>
+
+            <div class="p-4 space-y-3">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <div class="text-white font-medium text-base">
+                    Precise Outdoor
+                  </div>
+                  <p
+                    class="text-slate-400 text-xs flex items-center gap-1 mt-0.5"
+                  >
+                    <MapPin class="w-3 h-3 text-brand-teal" />
+                    Small Service Business Client
+                  </p>
+                </div>
+                <a
+                  href="https://precise-outdoor.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-brand-teal/10 text-brand-teal text-[11px] font-mono font-medium border border-brand-teal/20 hover:bg-brand-teal/20 transition-colors"
+                >
+                  <span>Visit Site</span>
+                  <ExternalLink class="w-3 h-3" />
+                </a>
+              </div>
+              <p class="text-slate-300 text-xs leading-relaxed">
+                Rebuilt from a simple 5-page GoDaddy Airo site with no real SEO
+                and no schema into about 40 structured pages, including 11
+                service pages, 8 service-area pages, and custom schema on every
+                page. Now on retainer for ongoing site improvements and Google
+                Business Profile management.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* 2. Answer-First Section: Why Starter Builder Sites Stay Invisible */}
+    <section
+      class="py-20 md:py-28 bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800"
+    >
+      <div class="max-w-5xl mx-auto px-6">
+        <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+          <span
+            class="font-mono text-xs text-teal-700 dark:text-brand-teal uppercase tracking-widest block mb-3 font-semibold"
+          >
+            The Starter Site Ceiling
+          </span>
+          <h2
+            class="font-serif text-3xl md:text-5xl text-slate-900 dark:text-white leading-tight"
+          >
+            Why isn't my GoDaddy Airo, Wix, or Squarespace site showing up in
+            Google or AI search?
+          </h2>
+          <div
+            class="mt-6 p-6 rounded-xl bg-slate-50 dark:bg-slate-900 border-l-4 border-brand-teal text-left shadow-sm"
+          >
+            <p
+              class="font-sans text-base md:text-lg text-slate-800 dark:text-slate-200 leading-relaxed font-normal"
+            >
+              <strong>The Direct Answer:</strong> AI and DIY website builders
+              are designed to launch a quick brochure, not to compete in local
+              search. They ship thin page structures, skip local service and
+              city pages, omit structured schema, and often wrap content in
+              heavy template code that search and AI tools struggle to read.
+              Your work is not the problem. The starter site is simply too thin
+              to prove your authority.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+          <div
+            class="p-7 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 space-y-4"
+            data-aos="fade-up"
+            data-aos-delay="50"
+          >
+            <div
+              class="w-11 h-11 rounded-xl bg-teal-700/10 dark:bg-brand-teal/10 text-teal-700 dark:text-brand-teal flex items-center justify-center"
+            >
+              <Layers class="w-5 h-5" />
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white">
+              Thin 5-Page Structure
+            </h3>
+            <p
+              class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed font-light"
+            >
+              Most starter sites cram every job you do onto one generic page.
+              When a homeowner searches for a specific service in their town,
+              there is no focused page built to match that request.
+            </p>
+          </div>
+
+          <div
+            class="p-7 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 space-y-4"
+            data-aos="fade-up"
+            data-aos-delay="120"
+          >
+            <div
+              class="w-11 h-11 rounded-xl bg-teal-700/10 dark:bg-brand-teal/10 text-teal-700 dark:text-brand-teal flex items-center justify-center"
+            >
+              <ShieldCheck class="w-5 h-5" />
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white">
+              Invisible Credentials
+            </h3>
+            <p
+              class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed font-light"
+            >
+              Without structured data and clear question-and-answer blocks,
+              Google, ChatGPT, and Perplexity cannot verify your specialties,
+              your service boundaries, or why local customers trust your crew.
+            </p>
+          </div>
+
+          <div
+            class="p-7 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 space-y-4"
+            data-aos="fade-up"
+            data-aos-delay="190"
+          >
+            <div
+              class="w-11 h-11 rounded-xl bg-teal-700/10 dark:bg-brand-teal/10 text-teal-700 dark:text-brand-teal flex items-center justify-center"
+            >
+              <Wrench class="w-5 h-5" />
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white">
+              No Room to Grow
+            </h3>
+            <p
+              class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed font-light"
+            >
+              You built your business one finished job and one referral at a
+              time. Your site should let you expand into new services, new
+              towns, and real project proof without starting over every year.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* 3. Real-World Proof Spotlight: Precise Outdoor */}
+    <section
+      class="py-20 md:py-28 bg-slate-50 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800"
+    >
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="text-center max-w-3xl mx-auto mb-14" data-aos="fade-up">
+          <span
+            class="font-mono text-xs text-teal-700 dark:text-brand-teal uppercase tracking-widest block mb-3 font-semibold"
+          >
+            Real Client Transformation
+          </span>
+          <h2
+            class="font-serif text-3xl md:text-5xl text-slate-900 dark:text-white leading-tight"
+          >
+            What does customizing a GoDaddy Airo site look like in practice?
+          </h2>
+          <div
+            class="mt-6 p-6 rounded-xl bg-white dark:bg-slate-800 border-l-4 border-brand-teal text-left shadow-sm"
+          >
+            <p
+              class="font-sans text-base md:text-lg text-slate-800 dark:text-slate-200 leading-relaxed font-normal"
+            >
+              <strong>The Direct Answer:</strong> Turning a starter site into a
+              real local growth asset means replacing thin summary pages with
+              deep, organized coverage of every service you sell and every
+              community you serve. For Precise Outdoor, that meant moving from a
+              5-page GoDaddy Airo site with no schema to about 40 structured
+              pages, backed by ongoing updates and Google Business Profile
+              management.
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-700 shadow-xl bg-white dark:bg-slate-800"
+          data-aos="fade-up"
+        >
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr
+                class="border-b border-slate-200 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-900/50"
+              >
+                <th
+                  scope="col"
+                  class="py-5 px-6 font-mono text-xs uppercase tracking-wider text-slate-600 dark:text-slate-300 w-1/4"
+                >
+                  Area
+                </th>
+                <th
+                  scope="col"
+                  class="py-5 px-6 font-mono text-xs uppercase tracking-wider text-slate-600 dark:text-slate-300 w-3/8"
+                >
+                  Before: GoDaddy Airo Starter Site
+                </th>
+                <th
+                  scope="col"
+                  class="py-5 px-6 font-mono text-xs uppercase tracking-wider text-teal-700 dark:text-brand-teal font-semibold w-3/8 bg-brand-teal/5"
+                >
+                  After: Custom Precise Outdoor Site
+                </th>
+              </tr>
+            </thead>
+            <tbody
+              class="divide-y divide-slate-200 dark:divide-slate-700/60 text-sm"
+            >
+              <tr>
+                <td class="py-4 px-6 font-medium text-slate-900 dark:text-white"
+                  >Total Pages</td
+                >
+                <td class="py-4 px-6 text-slate-600 dark:text-slate-300"
+                  >Simple 5-page brochure site</td
+                >
+                <td
+                  class="py-4 px-6 text-slate-900 dark:text-slate-100 font-medium bg-brand-teal/5"
+                  >About 40 purpose-built pages</td
+                >
+              </tr>
+              <tr>
+                <td class="py-4 px-6 font-medium text-slate-900 dark:text-white"
+                  >Service Coverage</td
+                >
+                <td class="py-4 px-6 text-slate-600 dark:text-slate-300"
+                  >General overview with thin copy</td
+                >
+                <td
+                  class="py-4 px-6 text-slate-900 dark:text-slate-100 font-medium bg-brand-teal/5"
+                  >11 dedicated service pages</td
+                >
+              </tr>
+              <tr>
+                <td class="py-4 px-6 font-medium text-slate-900 dark:text-white"
+                  >Local Reach</td
+                >
+                <td class="py-4 px-6 text-slate-600 dark:text-slate-300"
+                  >No dedicated service-area pages</td
+                >
+                <td
+                  class="py-4 px-6 text-slate-900 dark:text-slate-100 font-medium bg-brand-teal/5"
+                  >8 dedicated service-area pages</td
+                >
+              </tr>
+              <tr>
+                <td class="py-4 px-6 font-medium text-slate-900 dark:text-white"
+                  >SEO &amp; Schema</td
+                >
+                <td class="py-4 px-6 text-slate-600 dark:text-slate-300"
+                  >No real SEO structure and no schema at all</td
+                >
+                <td
+                  class="py-4 px-6 text-slate-900 dark:text-slate-100 font-medium bg-brand-teal/5"
+                  >Custom schema engineered on every page</td
+                >
+              </tr>
+              <tr>
+                <td class="py-4 px-6 font-medium text-slate-900 dark:text-white"
+                  >After Launch</td
+                >
+                <td class="py-4 px-6 text-slate-600 dark:text-slate-300"
+                  >Static site left to gather dust</td
+                >
+                <td
+                  class="py-4 px-6 text-slate-900 dark:text-slate-100 font-medium bg-brand-teal/5"
+                  >Ongoing retainer for continuous site improvements and Google
+                  Business Profile management</td
+                >
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mt-8 text-center">
+          <a
+            href="https://precise-outdoor.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 text-sm font-medium text-teal-700 dark:text-brand-teal hover:underline underline-offset-4"
+          >
+            <span>See the live site at precise-outdoor.com</span>
+            <ExternalLink class="w-4 h-4" />
+          </a>
+        </div>
+      </div>
+    </section>
+
+    {/* 4. Offers & Estimated Pricing */}
+    <section
+      id="packages"
+      class="py-20 md:py-28 bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800"
+    >
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+          <span
+            class="font-mono text-xs text-teal-700 dark:text-brand-teal uppercase tracking-widest block mb-3 font-semibold"
+          >
+            Transparent Options
+          </span>
+          <h2
+            class="font-serif text-3xl md:text-5xl text-slate-900 dark:text-white leading-tight"
+          >
+            How much does it cost to customize or rebuild an existing website?
+          </h2>
+          <div
+            class="mt-6 p-6 rounded-xl bg-slate-50 dark:bg-slate-900 border-l-4 border-brand-teal text-left shadow-sm"
+          >
+            <p
+              class="font-sans text-base md:text-lg text-slate-800 dark:text-slate-200 leading-relaxed font-normal"
+            >
+              <strong>The Direct Answer:</strong> You do not have to jump
+              straight into a full rebuild if you are not ready. Most small
+              service businesses start with a Visibility Audit ($250 to $500
+              est.) or a Builder Tune-Up ($750 to $1,250 est.) inside their
+              current login. When you are ready to scale across multiple
+              services and cities, a Custom Rebuild runs an estimated $2,500 to
+              $5,000, with optional monthly growth retainers from $750 to
+              $1,500.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
+          {
+            pricingTiers.map((tier, index) => (
+              <div
+                class={`rounded-2xl p-7 flex flex-col justify-between border transition-all duration-300 ${
+                  tier.highlight
+                    ? "bg-slate-900 text-white border-brand-teal shadow-2xl shadow-brand-teal/10"
+                    : "bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 border-slate-200 dark:border-slate-800 hover:border-brand-teal/60"
+                }`}
+                data-aos="fade-up"
+                data-aos-delay={index * 70}
+              >
+                <div class="space-y-5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span
+                      class={`px-2.5 py-1 rounded-full text-[11px] font-mono font-medium uppercase tracking-wider ${
+                        tier.highlight
+                          ? "bg-brand-teal/20 text-brand-teal border border-brand-teal/40"
+                          : "bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300"
+                      }`}
+                    >
+                      {tier.badge}
+                    </span>
+                  </div>
+
+                  <div>
+                    <h3
+                      class={`text-xl font-bold leading-snug ${
+                        tier.highlight
+                          ? "text-white"
+                          : "text-slate-900 dark:text-white"
+                      }`}
+                    >
+                      {tier.name}
+                    </h3>
+                    <div class="mt-3">
+                      <div
+                        class={`font-serif text-3xl font-bold ${
+                          tier.highlight
+                            ? "text-brand-teal"
+                            : "text-teal-700 dark:text-brand-teal"
+                        }`}
+                      >
+                        {tier.price}
+                      </div>
+                      <div
+                        class={`text-xs font-mono mt-1 ${
+                          tier.highlight
+                            ? "text-slate-400"
+                            : "text-slate-500 dark:text-slate-400"
+                        }`}
+                      >
+                        {tier.cadence}
+                      </div>
+                    </div>
+                  </div>
+
+                  <p
+                    class={`text-sm leading-relaxed font-light ${
+                      tier.highlight
+                        ? "text-slate-300"
+                        : "text-slate-600 dark:text-slate-300"
+                    }`}
+                  >
+                    {tier.bestFor}
+                  </p>
+
+                  <ul
+                    class={`space-y-2.5 pt-4 border-t text-xs leading-relaxed ${
+                      tier.highlight
+                        ? "border-slate-700 text-slate-200"
+                        : "border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300"
+                    }`}
+                  >
+                    {tier.deliverables.map((item) => (
+                      <li class="flex items-start gap-2">
+                        <CircleCheck
+                          class={`w-4 h-4 shrink-0 mt-0.5 ${
+                            tier.highlight
+                              ? "text-brand-teal"
+                              : "text-teal-700 dark:text-brand-teal"
+                          }`}
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div class="pt-7">
+                  <a
+                    href={tier.ctaHref}
+                    class={`inline-flex items-center justify-center w-full px-5 py-3 rounded-full text-sm font-semibold transition-colors ${
+                      tier.highlight
+                        ? "bg-brand-teal text-slate-950 hover:bg-brand-teal/90"
+                        : "bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-100"
+                    }`}
+                  >
+                    {tier.ctaText}
+                  </a>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+
+        {/* Pricing Estimate Addendum */}
+        <div
+          class="mt-8 p-5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-start gap-3 max-w-4xl mx-auto"
+        >
+          <Info
+            class="w-5 h-5 text-teal-700 dark:text-brand-teal shrink-0 mt-0.5"
+          />
+          <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            <strong>Pricing Note:</strong> All prices listed above are estimates
+            based on typical small service business scopes. Your exact quote
+            depends on your current website platform, the number of services and
+            service areas you want to cover, CMS setup needs, and ongoing
+            content goals. We put the full scope and price in writing before any
+            work begins.
+          </p>
+        </div>
+
+        {/* Transparent GoDaddy Airo Platform Caveat */}
+        <div
+          class="mt-6 p-6 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50 max-w-4xl mx-auto"
+        >
+          <h3
+            class="text-base font-bold text-slate-900 dark:text-white mb-2"
+          >
+            Straight Talk on GoDaddy Airo Tune-Ups
+          </h3>
+          <p
+            class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed"
+          >
+            GoDaddy Websites + Marketing and Airo are closed platforms. We can
+            strengthen your copy, structure your FAQ answers, optimize your
+            Google Business Profile, and add supported HTML or schema embeds
+            right inside your existing login. We cannot edit server headers,
+            deep crawl rules, or core page code there. If your market gets
+            competitive and you ever hit that ceiling, we can build on the
+            strategy we already started and move you cleanly into a custom
+            rebuild.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    {/* 5. The Partner Section: Keeping Control + AI as a Loyal Employee */}
+    <section
+      class="py-20 md:py-28 bg-slate-900 text-white relative overflow-hidden"
+    >
+      <div
+        class="absolute inset-0 bg-grid-pattern opacity-10 pointer-events-none"
+      >
+      </div>
+
+      <div class="max-w-5xl mx-auto px-6 relative z-10">
+        <div class="grid md:grid-cols-12 gap-12 items-center">
+          <div class="md:col-span-7 space-y-6" data-aos="fade-right">
+            <span
+              class="font-mono text-xs text-brand-teal uppercase tracking-widest block font-semibold"
+            >
+              You Keep Control
+            </span>
+            <h2 class="font-serif text-3xl md:text-5xl leading-tight">
+              A custom site with a simple CMS, and AI working like a loyal
+              day-one employee.
+            </h2>
+            <div
+              class="p-5 rounded-xl bg-slate-800/80 border-l-4 border-brand-teal text-slate-200 text-base"
+            >
+              <strong>The Direct Answer:</strong> Upgrading off a DIY website
+              builder does not mean losing the keys to your own site. When we
+              build a custom site, we can connect it to an easy-to-use CMS
+              dashboard so you can still update text, photos, and posts anytime
+              without accidentally breaking your speed or search setup.
+            </div>
+            <p class="text-slate-300 font-light leading-relaxed">
+              We treat AI as a practical tool that helps your business do more
+              with less, never a magic trick. Think of it like the employee who
+              has been with you since day one, understands the highs and lows of
+              your trade, and knows the heart and soul of what you stand for.
+            </p>
+            <p class="text-slate-300 font-light leading-relaxed">
+              When every service, town, and credential is laid out clearly on
+              your site, AI search tools do not have to guess. They recommend
+              your business with confidence.
+            </p>
+          </div>
+
+          <div class="md:col-span-5" data-aos="fade-left">
+            <div
+              class="rounded-2xl bg-slate-800 border border-slate-700 p-6 space-y-5 shadow-2xl"
+            >
+              <div class="flex items-center gap-3 border-b border-slate-700 pb-4">
+                <div
+                  class="w-10 h-10 rounded-full bg-brand-teal/20 text-brand-teal flex items-center justify-center"
+                >
+                  <Bot class="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 class="font-medium text-white text-sm">
+                    What You Own After Launch
+                  </h3>
+                  <p class="text-xs text-slate-400">
+                    Built for long-term independence
+                  </p>
+                </div>
+              </div>
+
+              <ul class="space-y-3 text-sm text-slate-200">
+                <li class="flex items-start gap-2.5">
+                  <CircleCheck
+                    class="w-4 h-4 text-brand-teal shrink-0 mt-0.5"
+                  />
+                  <span>Clean CMS dashboard option for everyday edits</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <CircleCheck
+                    class="w-4 h-4 text-brand-teal shrink-0 mt-0.5"
+                  />
+                  <span>Protected layout so edits never break your SEO</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <CircleCheck
+                    class="w-4 h-4 text-brand-teal shrink-0 mt-0.5"
+                  />
+                  <span>Room to add new towns, services, and job photos</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <CircleCheck
+                    class="w-4 h-4 text-brand-teal shrink-0 mt-0.5"
+                  />
+                  <span>No lock-in to thin starter-builder templates</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        {/* Progressive Disclosure: Optional Technical Details */}
+        <details
+          class="mt-14 rounded-2xl bg-slate-800/70 border border-slate-700 p-6 group"
+        >
+          <summary
+            class="cursor-pointer list-none flex items-center justify-between gap-4 font-medium text-white"
+          >
+            <span class="text-base md:text-lg font-serif">
+              Under the Hood: Technical Details for Custom Rebuilds
+            </span>
+            <ChevronDown
+              class="w-5 h-5 text-brand-teal shrink-0 transition-transform duration-200 group-open:rotate-180"
+            />
+          </summary>
+          <div
+            class="mt-5 pt-5 border-t border-slate-700 grid sm:grid-cols-2 lg:grid-cols-4 gap-6 text-sm text-slate-300"
+          >
+            <div>
+              <h3 class="text-white font-semibold mb-1.5">Framework</h3>
+              <p class="font-light leading-relaxed">
+                Built with Astro for fast HTML delivery, strong Core Web Vitals,
+                and minimal client-side JavaScript.
+              </p>
+            </div>
+            <div>
+              <h3 class="text-white font-semibold mb-1.5">Structured Data</h3>
+              <p class="font-light leading-relaxed">
+                Custom JSON-LD on every page, including LocalBusiness,
+                HomeAndConstructionBusiness, Service, and FAQPage schemas.
+              </p>
+            </div>
+            <div>
+              <h3 class="text-white font-semibold mb-1.5">Content Editing</h3>
+              <p class="font-light leading-relaxed">
+                Optional CMS dashboard connection so non-technical owners can
+                publish updates, photos, and posts safely.
+              </p>
+            </div>
+            <div>
+              <h3 class="text-white font-semibold mb-1.5">Local Alignment</h3>
+              <p class="font-light leading-relaxed">
+                Consistent NAP signals, service-area URLs, answer-first FAQ
+                blocks, and Google Business Profile matching.
+              </p>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    {/* 6. Targeted FAQs (1:1 synced with FAQPage Schema) */}
+    <section
+      class="py-20 md:py-28 bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800"
+    >
+      <div class="max-w-4xl mx-auto px-6">
+        <div class="text-center mb-16" data-aos="fade-up">
+          <span
+            class="font-mono text-xs text-teal-700 dark:text-brand-teal uppercase tracking-widest block mb-3 font-semibold"
+          >
+            Straight Answers
+          </span>
+          <h2
+            class="font-serif text-3xl md:text-5xl text-slate-900 dark:text-white leading-tight"
+          >
+            Common questions about customizing your builder site.
+          </h2>
+          <p
+            class="font-sans text-base md:text-lg text-slate-600 dark:text-slate-300 mt-4 font-light"
+          >
+            Honest answers on what stays, what changes, and how to keep control.
+          </p>
+        </div>
+
+        <div class="space-y-6">
+          {
+            faqs.map((item, index) => (
+              <div
+                class="p-6 md:p-8 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-teal/50 transition-colors"
+                data-aos="fade-up"
+                data-aos-delay={index * 50}
+              >
+                <h3 class="text-lg md:text-xl font-bold text-slate-900 dark:text-white mb-3 flex items-start gap-3">
+                  <span class="text-teal-700 dark:text-brand-teal font-mono text-base mt-0.5 shrink-0">
+                    Q{index + 1}.
+                  </span>
+                  <span>{item.question}</span>
+                </h3>
+                <p class="text-slate-600 dark:text-slate-300 leading-relaxed font-light pl-8 text-sm md:text-base">
+                  {item.answer}
+                </p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    {/* 7. Final CTA + Cross-Link */}
+    <section
+      class="py-24 bg-gradient-to-br from-slate-900 via-slate-850 to-slate-900 text-white relative overflow-hidden text-center"
+    >
+      <div
+        class="max-w-3xl mx-auto px-6 relative z-10 space-y-8"
+        data-aos="zoom-in"
+      >
+        <span
+          class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-teal/10 border border-brand-teal/30 text-brand-teal text-xs font-mono tracking-widest uppercase"
+        >
+          <Award class="w-3.5 h-3.5" />
+          <span>Level The Playing Field</span>
+        </span>
+
+        <h2 class="font-serif text-4xl md:text-6xl text-white leading-tight">
+          Ready to move your site from <span
+            class="text-brand-teal italic font-light"
+            >invisible to indispensable?</span
+          >
+        </h2>
+
+        <p
+          class="font-sans text-lg md:text-xl text-slate-300 font-light leading-relaxed max-w-2xl mx-auto"
+        >
+          You already put in the years building a real reputation in your
+          community. Tell us what platform your site is on today, and we will
+          give you a straight look at whether a Tune-Up or a custom rebuild
+          makes the most sense.
+        </p>
+
+        <div class="pt-4 flex flex-col sm:flex-row justify-center gap-4">
+          <a
+            href="/#contact-us"
+            class="inline-flex items-center justify-center px-8 py-4 rounded-full bg-brand-teal text-slate-950 font-semibold text-lg hover:bg-brand-teal/90 transition-all duration-200 shadow-xl shadow-brand-teal/20 group"
+          >
+            <span>Request Your Visibility Audit</span>
+            <ArrowRight
+              class="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform"
+            />
+          </a>
+        </div>
+
+        <p class="text-sm text-slate-300 pt-4">
+          Already have a custom website and want stronger Google and AI search
+          visibility?{" "}
+          <a
+            href="/services/small-business-seo-aeo"
+            class="text-brand-teal font-medium underline underline-offset-4 hover:text-brand-teal/80"
+          >
+            Explore Small Business SEO &amp; AEO
+          </a>
+        </p>
+      </div>
+    </section>
+  </div>
+</Layout>

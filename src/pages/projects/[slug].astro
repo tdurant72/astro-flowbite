@@ -6,6 +6,8 @@ import Prose from "../../components/Prose.astro";
 import { getCollection, type CollectionEntry, render } from "astro:content";
 import CustomTags from "../../components/custom/CustomTags.astro";
 
+export const prerender = true;
+
 interface Props {
   project: CollectionEntry<"projects">;
 }

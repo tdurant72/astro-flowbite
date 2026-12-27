@@ -22,16 +22,18 @@ Sublime UX currently commands a high-ticket, institutional positioning:
 
 ### 1.3 Small Business Brand Voice Contract ("The Champion Expert")
 All small business copy must adhere strictly to the **Sublime UX Brand Voice Bible** (`.agent/skills/sublime-ux-brand-voice`):
-* **Core Identity**: "The Champion Expert" — moving the **"Invisible Expert"** (elite at their craft, but ignored by algorithms and buried on page 7 or 9) from **"invisible to indispensable"**.
+* **Core Identity**: "The Champion Expert": moving the **"Invisible Expert"** (elite at their craft, but ignored by algorithms and buried on page 7 or 9) from **"invisible to indispensable"**.
 * **Framing**: NEVER lead with technical jargon or features (metadata, schema, routes). ALWAYS lead with business impact and the frustration of being a best-kept secret.
 * **Validation**: Confirm the client is already the expert; the system and broken digital landscape are what failed them. Acknowledge the sleepless nights, day-one grit, and hard-earned reputation.
-* **AI Framing**: AI is a **practical tool** to "do more with less" — framed as the **"loyal day-one employee"** who understands the *heart and soul* of the business. Strictly distance from "get-rich-quick" schemes or AI magic tricks.
+* **AI Framing**: AI is a **practical tool** to "do more with less", framed as the **"loyal day-one employee"** who understands the *heart and soul* of the business. Strictly distance from "get-rich-quick" schemes or AI magic tricks.
+* **Punctuation & Human Rhythm (Zero Em Dashes)**: NEVER use em dashes (`—`). Em dashes sound synthetic, pretentious, and instantly signal AI-generated copy. Use clean periods, commas, colons, or parentheses instead.
 * **Tone**: Trusted advisor having coffee. Respectful of the craft, irreverent toward tech hype.
 * **Mandatory Review Checklist**:
   1. Did we lead with business frustration rather than a technical feature?
   2. Did we validate the client's expertise and reputation?
   3. Is AI framed as a practical tool/loyal employee rather than a magic trick?
   4. Is the "invisible to indispensable" trajectory present?
+  5. Is the copy 100% free of em dashes (`—`)?
 
 ---
 
@@ -86,7 +88,7 @@ Phase 5: Agent Discovery & Machine-Readability Fortification
 * **Route**: `/services/small-business-seo-aeo`
 
 ### Page Sections & Content Specification
-- [x] **2.1 Hero Section (Brand Voice: The Guide — Hooking the Invisible Expert)**:
+- [x] **2.1 Hero Section (Brand Voice: The Guide: Hooking the Invisible Expert)**:
   * **H1**: *"From Invisible to Indispensable: Modern SEO & AI Search for Local Experts."*
   * **Subheadline**: *"You've spent years building an undeniable reputation. Stop letting outdated search algorithms and AI engines leave you buried on page 7. We level the playing field so your community finds your craft first."*
   * **Visual**: Integrated `src/assets/images/precise-outdoor.webp` with verified regional entity badges, star ratings, and real-world client quote.
@@ -94,7 +96,7 @@ Phase 5: Agent Discovery & Machine-Readability Fortification
 - [x] **2.2 Answer-First Content Structure (AEO / LLM Crawl Ready + The Champion Voice)**:
   * Formatted every major section with an explicit question in `<h2>`, immediately followed by a 40–50 word declarative summary before expanding into details.
   * Validated client expertise upfront: The algorithm failed them, not their craftsmanship.
-- [x] **2.3 The Core Deliverables Grid (Brand Voice: The Partner — AI as a Practical Tool)**:
+- [x] **2.3 The Core Deliverables Grid (Brand Voice: The Partner: AI as a Practical Tool)**:
   1. **Google Local & Map Pack Grounding**: Real-world entity verification, NAP consistency, and geo-targeted landing page structure.
   2. **Entity Schema Fortification**: Injecting JSON-LD (`LocalBusiness`, `Service`, `FAQPage`) so search engines index credentials clearly.
   3. **Generative Engine Optimization (GEO)**: Training AI engines to recommend the business by treating AI as the *loyal day-one employee*.
