@@ -1,0 +1,836 @@
+---
+import {
+  ArrowRight,
+  CircleCheck,
+  FastForward,
+  Network,
+  ShieldCheck,
+  Sparkles,
+  ExternalLink,
+} from "@lucide/astro";
+import { Image } from "astro:assets";
+import Layout from "@/layouts/Layout.astro";
+import V2VHeroAnimation from "@/components/React/V2VHeroAnimation";
+import ncgtpedrCover from "@/assets/images/projects/ncgtpedr-project/cover.webp";
+import gtpRedesignCover from "@/assets/images/projects/gtp-redesign-project/cover.webp";
+
+const faqs = [
+  {
+    question: "What is the V2V Framework?",
+    answer:
+      "V2V stands for Visibility-to-Velocity. It is Sublime UX's three-phase implementation framework (Visibility, Trust, and Velocity) used to organize websites for both human decision-makers and AI search discovery, without relying on hype or fragile shortcuts.",
+  },
+  {
+    question: "Is V2V a standalone service I buy, or how you deliver services?",
+    answer:
+      "V2V is the framework behind how we work, not a separate product you have to buy on its own. We apply its three phases inside concrete engagements such as the High-Stakes Audit, Content Blueprint, Small Business SEO & AEO, and Website Builder Customization.",
+  },
+  {
+    question:
+      "How does Generative Engine Optimization (GEO) help non-profits and public-private partnerships?",
+    answer:
+      "When donors, board members, or site selectors research a region inside tools like Google AI Mode, ChatGPT, or Perplexity, those engines favor clear, well-structured, factual web pages over locked PDFs. GEO makes sure your mission data is easy to read, verify, and accurately reference.",
+  },
+  {
+    question: "What is Information Gain in search and AI optimization?",
+    answer:
+      "In search strategy, Information Gain means publishing useful, specific facts, proof points, and perspectives that are not simply copied from every other site on the topic. Clear original details help both search engines and readers understand why your organization stands apart.",
+  },
+  {
+    question: "How long does it take to implement the V2V Framework?",
+    answer:
+      "Timelines depend on scope. Focused diagnostics and starter-site upgrades move quickly in weeks, while full institutional architectures with stakeholder alignment and multi-page rebuilds typically run 8 to 12 weeks. Because search indexing evolves over time, results build progressively rather than overnight.",
+  },
+  {
+    question: "Can small service businesses benefit from the same framework?",
+    answer:
+      "Yes. While V2V was developed for high-stakes institutional platforms, the same sequence applies to local contractors and service firms: establish clear Visibility, prove Trust through fast and accurate pages, and turn that attention into steady inquiries through Velocity.",
+  },
+];
+
+const jsonLd = {
+  type: "TechArticle",
+  "@id": "https://www.sublimeux.com/v2v-framework#framework",
+  headline:
+    "The V2V Framework: A GEO & AI Search Methodology for High-Stakes Organizations",
+  name: "The V2V Framework (Visibility-to-Velocity)",
+  description:
+    "How Sublime UX applies its three-phase Visibility-to-Velocity (V2V) implementation framework to power audits, digital architecture, local SEO, and Generative Engine Optimization (GEO).",
+  author: "Tyus Durant",
+  publisher: {
+    "@type": "ProfessionalService",
+    "@id": "https://www.sublimeux.com/#organization",
+    name: "Sublime UX",
+    url: "https://www.sublimeux.com",
+  },
+  mainEntityOfPage: {
+    "@type": "WebPage",
+    "@id": "https://www.sublimeux.com/v2v-framework",
+  },
+  about: [
+    {
+      "@type": "Thing",
+      name: "Generative Engine Optimization (GEO)",
+    },
+    {
+      "@type": "Thing",
+      name: "Answer Engine Optimization (AEO)",
+    },
+    {
+      "@type": "Thing",
+      name: "Information Gain in Search",
+    },
+    {
+      "@type": "Thing",
+      name: "Institutional Digital Architecture",
+    },
+  ],
+  mentions: [
+    {
+      "@type": "Service",
+      name: "High-Stakes Audit",
+      url: "https://www.sublimeux.com/services/HighStakesAudit",
+    },
+    {
+      "@type": "Service",
+      name: "Content Blueprint",
+      url: "https://www.sublimeux.com/services/ContentBlueprint",
+    },
+    {
+      "@type": "Service",
+      name: "Small Business SEO & AEO",
+      url: "https://www.sublimeux.com/services/small-business-seo-aeo",
+    },
+    {
+      "@type": "Service",
+      name: "Website Builder Customization",
+      url: "https://www.sublimeux.com/services/website-builder-customization",
+    },
+  ],
+  faq: faqs,
+  keywords:
+    "V2V Framework, Visibility-to-Velocity, Generative Engine Optimization framework, GEO methodology for non-profits, AI search optimization framework, institutional digital architecture",
+};
+
+const serviceMapping = [
+  {
+    phase: "Phase 01: Visibility",
+    goal: "Help search engines, Google Maps, and AI tools clearly understand who you are, what you do, and where you serve.",
+    services: [
+      {
+        label: "Small Business SEO & AEO",
+        href: "/services/small-business-seo-aeo",
+      },
+      {
+        label: "Website Builder Customization",
+        href: "/services/website-builder-customization",
+      },
+    ],
+  },
+  {
+    phase: "Phase 02: Trust",
+    goal: "Remove technical friction with fast page loads, accessible markup, structured facts, and proof stakeholders can verify fast.",
+    services: [
+      { label: "High-Stakes Audit", href: "/services/HighStakesAudit" },
+      { label: "Content Blueprint", href: "/services/ContentBlueprint" },
+    ],
+  },
+  {
+    phase: "Phase 03: Velocity",
+    goal: "Guide qualified visitors from research to action through clear navigation, service pages, and ongoing improvements.",
+    services: [
+      { label: "Content Blueprint", href: "/services/ContentBlueprint" },
+      {
+        label: "Website Builder Customization",
+        href: "/services/website-builder-customization",
+      },
+    ],
+  },
+];
+
+const caseStudies = [
+  {
+    title: "NCGTP Economic Development Region",
+    href: "/projects/ncgtpedr-project",
+    image: ncgtpedrCover,
+    alt: "NCGTP Economic Development Region website redesign case study",
+    summary:
+      "A complete redesign focused on turning fragmented regional information into a clear lead-generating platform, reducing click depth by 40% to surface critical logistics data faster.",
+    tag: "Institutional Case Study",
+  },
+  {
+    title: "Global TransPark: Architecting an Industrial Lead Engine",
+    href: "/projects/ncGTP-redesign-project",
+    image: gtpRedesignCover,
+    alt: "NC Global TransPark industrial lead engine redesign",
+    summary:
+      "Decoupled key industrial site-selection data from static PDFs into responsive HTML tables so decision-makers could locate critical specs within 5 seconds.",
+    tag: "Public-Private Partnership",
+  },
+];
+---
+
+<Layout
+  title="How We Work: The V2V Framework for GEO & AI Search | Sublime UX"
+  description={jsonLd.description}
+  frontmatter={{ schema: jsonLd }}
+>
+  <div
+    class="pt-20 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100"
+  >
+    {/* 1. Hero Section */}
+    <section
+      class="relative min-h-[80vh] flex items-center overflow-hidden bg-slate-900 text-white"
+    >
+      <div
+        class="absolute inset-0 bg-grid-pattern opacity-10 pointer-events-none"
+      >
+      </div>
+
+      <div
+        class="max-w-7xl mx-auto px-6 w-full grid md:grid-cols-2 gap-12 lg:gap-16 items-center z-10 py-16 md:py-24"
+        data-aos="fade-up"
+        data-aos-duration="900"
+      >
+        <div class="space-y-7">
+          <div
+            class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-teal/10 border border-brand-teal/30 text-brand-teal text-xs font-mono tracking-widest uppercase"
+          >
+            <Sparkles class="w-3.5 h-3.5" />
+            <span>How We Work</span>
+          </div>
+
+          <h1
+            class="font-serif text-4xl sm:text-5xl lg:text-6xl leading-[1.12] tracking-tight text-balance text-white"
+          >
+            The V2V Framework: <br />
+            <span class="text-brand-teal italic font-light"
+              >A GEO &amp; AI Search Methodology</span
+            >
+            <br />
+            for High-Stakes Organizations.
+          </h1>
+
+          <p
+            class="font-sans text-lg md:text-xl text-slate-300 font-light leading-relaxed max-w-xl"
+          >
+            V2V (Visibility-to-Velocity) is not a separate service you have to
+            buy. It is the practical three-phase framework powering every audit,
+            website rebuild, and search engagement we deliver.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-4 pt-2">
+            <a
+              href="/services/HighStakesAudit"
+              class="inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-brand-teal text-slate-950 font-medium text-base hover:bg-brand-teal/90 transition-all duration-200 shadow-lg shadow-brand-teal/20 group"
+            >
+              <span>Start With an Audit</span>
+              <ArrowRight
+                class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform"
+              />
+            </a>
+            <a
+              href="#phases"
+              class="inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-slate-800 text-white font-medium text-base border border-slate-700 hover:bg-slate-700/80 transition-all duration-200"
+            >
+              See How Each Phase Works
+            </a>
+          </div>
+        </div>
+
+        <div aria-hidden="true" class="w-full">
+          <V2VHeroAnimation client:load />
+        </div>
+      </div>
+    </section>
+
+    {/* 2. Answer-First Definition */}
+    <section
+      class="py-20 md:py-28 bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800"
+    >
+      <div class="max-w-4xl mx-auto px-6" data-aos="fade-up">
+        <span
+          class="font-mono text-xs text-teal-700 dark:text-brand-teal uppercase tracking-widest block mb-3 font-semibold"
+        >
+          Executive Summary
+        </span>
+        <h2
+          class="font-serif text-3xl md:text-5xl text-slate-900 dark:text-white leading-tight mb-6"
+        >
+          What is the V2V (Visibility-to-Velocity) Framework?
+        </h2>
+        <div
+          class="p-6 rounded-xl bg-slate-50 dark:bg-slate-900 border-l-4 border-brand-teal mb-8 shadow-sm"
+        >
+          <p
+            class="font-sans text-base md:text-lg text-slate-800 dark:text-slate-200 leading-relaxed"
+          >
+            <strong>The Direct Answer:</strong> The V2V (Visibility-to-Velocity) Framework
+            is Sublime UX's repeatable three-phase implementation methodology for
+            improving how organizations show up in Google Search, Google AI Mode,
+            and AI assistants. It sequences every project through Visibility, Trust,
+            and Velocity so important work is easier to find, easier to verify, and
+            easier to act on.
+          </p>
+        </div>
+        <p
+          class="font-sans text-lg text-slate-600 dark:text-slate-300 font-light leading-relaxed mb-4"
+        >
+          When AI tools and search engines act as the front door for research, a
+          website needs to be more than an online brochure. It needs to function
+          as a clear <strong class="text-slate-900 dark:text-white font-medium"
+            >Authority Engine</strong
+          >.
+        </p>
+        <p
+          class="font-sans text-lg text-slate-600 dark:text-slate-300 font-light leading-relaxed"
+        >
+          Rather than chasing short-term tricks, V2V gives our team and your
+          stakeholders a shared order of operations: clarify your facts first,
+          build a dependable technical foundation second, and streamline user
+          action third.
+        </p>
+      </div>
+    </section>
+
+    {/* 3. The Three Phases */}
+    <section id="phases" class="py-20 md:py-28 bg-slate-900 text-white">
+      <div class="max-w-7xl mx-auto px-6" data-aos="fade-up">
+        <div class="max-w-3xl mb-14">
+          <span
+            class="font-mono text-xs text-brand-teal uppercase tracking-widest block mb-3 font-semibold"
+          >
+            Architectural Methodology
+          </span>
+          <h2 class="font-serif text-3xl md:text-5xl leading-tight mb-5">
+            How does the three-phase V2V process work?
+          </h2>
+          <p
+            class="font-sans text-base md:text-lg text-slate-300 font-light leading-relaxed"
+          >
+            Every engagement moves through three connected phases. First, we
+            structure your facts for search and AI clarity (Visibility). Second,
+            we remove speed, accessibility, and credibility friction (Trust).
+            Third, we align every page around the actions your audience actually
+            needs to take (Velocity).
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+          {/* Phase 01: Visibility */}
+          <div
+            class="rounded-2xl border border-white/10 p-8 lg:p-10 bg-white/5 hover:bg-white/10 transition-colors flex flex-col h-full"
+          >
+            <Network class="w-8 h-8 text-brand-teal mb-6" />
+            <div class="mb-6 flex-1">
+              <span
+                class="font-mono text-[11px] text-slate-400 uppercase tracking-widest block mb-2"
+                >Phase 01</span
+              >
+              <h3 class="font-serif text-2xl mb-2">Visibility</h3>
+              <p
+                class="font-mono text-xs text-brand-teal uppercase tracking-widest mb-4"
+              >
+                GEO &amp; Information Gain
+              </p>
+              <p class="font-sans text-slate-200 font-light leading-relaxed">
+                We organize your content around Information Gain: specific,
+                factual details and proof points that search engines and AI
+                models rely on when synthesizing answers.
+              </p>
+            </div>
+            <div class="space-y-5 pt-6 border-t border-white/10">
+              <div>
+                <span
+                  class="block font-mono text-[10px] text-slate-400 uppercase mb-1"
+                  >The Process</span
+                >
+                <p class="font-sans text-sm text-slate-300 leading-relaxed">
+                  We shift your site from vague keyword pages toward clear
+                  entity-based structure, pairing clean HTML hierarchy with
+                  accurate schema markup and direct answers to real audience
+                  questions.
+                </p>
+              </div>
+              <div>
+                <span
+                  class="block font-mono text-[10px] text-slate-400 uppercase mb-1"
+                  >The Intended Outcome</span
+                >
+                <p
+                  class="font-sans text-sm text-white/90 font-medium leading-relaxed"
+                >
+                  Stronger eligibility in search and AI-generated summaries, and
+                  better-informed inquiries from people who already understand
+                  your credentials.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Phase 02: Trust */}
+          <div
+            class="rounded-2xl border border-brand-teal/40 p-8 lg:p-10 bg-white/5 hover:bg-white/10 transition-colors flex flex-col h-full relative overflow-hidden"
+          >
+            <div class="absolute top-0 left-0 w-full h-1 bg-brand-teal"></div>
+            <ShieldCheck class="w-8 h-8 text-brand-teal mb-6" />
+            <div class="mb-6 flex-1">
+              <span
+                class="font-mono text-[11px] text-slate-400 uppercase tracking-widest block mb-2"
+                >Phase 02</span
+              >
+              <h3 class="font-serif text-2xl mb-2">Trust</h3>
+              <p
+                class="font-mono text-xs text-brand-teal uppercase tracking-widest mb-4"
+              >
+                Interaction &amp; Infrastructure
+              </p>
+              <p class="font-sans text-slate-200 font-light leading-relaxed">
+                Trust is earned through reliability. We replace legacy
+                information bloat and trapped PDFs with fast, structured web
+                pages built on Astro.
+              </p>
+            </div>
+            <div class="space-y-5 pt-6 border-t border-white/10">
+              <div>
+                <span
+                  class="block font-mono text-[10px] text-slate-400 uppercase mb-1"
+                  >The Process</span
+                >
+                <p class="font-sans text-sm text-slate-300 leading-relaxed">
+                  We prioritize fast Core Web Vitals, clean mobile layouts,
+                  strong accessibility practices, and consistent real-world
+                  identity signals across your site and profiles.
+                </p>
+              </div>
+              <div>
+                <span
+                  class="block font-mono text-[10px] text-slate-400 uppercase mb-1"
+                  >The Intended Outcome</span
+                >
+                <p
+                  class="font-sans text-sm text-white/90 font-medium leading-relaxed"
+                >
+                  A lower Friction Tax for visitors and a stronger digital
+                  foundation that backs up your real-world credibility.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Phase 03: Velocity */}
+          <div
+            class="rounded-2xl border border-white/10 p-8 lg:p-10 bg-white/5 hover:bg-white/10 transition-colors flex flex-col h-full"
+          >
+            <FastForward class="w-8 h-8 text-brand-teal mb-6" />
+            <div class="mb-6 flex-1">
+              <span
+                class="font-mono text-[11px] text-slate-400 uppercase tracking-widest block mb-2"
+                >Phase 03</span
+              >
+              <h3 class="font-serif text-2xl mb-2">Velocity</h3>
+              <p
+                class="font-mono text-xs text-brand-teal uppercase tracking-widest mb-4"
+              >
+                Action &amp; Momentum
+              </p>
+              <p class="font-sans text-slate-200 font-light leading-relaxed">
+                Visibility and trust only matter when they support your mission
+                or revenue goals.
+              </p>
+            </div>
+            <div class="space-y-5 pt-6 border-t border-white/10">
+              <div>
+                <span
+                  class="block font-mono text-[10px] text-slate-400 uppercase mb-1"
+                  >The Process</span
+                >
+                <p class="font-sans text-sm text-slate-300 leading-relaxed">
+                  We simplify navigation, clarify calls to action, and align
+                  service or stakeholder journeys so donors, site selectors, and
+                  local buyers reach the next step with minimal effort.
+                </p>
+              </div>
+              <div>
+                <span
+                  class="block font-mono text-[10px] text-slate-400 uppercase mb-1"
+                  >The Intended Outcome</span
+                >
+                <p
+                  class="font-sans text-sm text-white/90 font-medium leading-relaxed"
+                >
+                  Clear, measurable momentum tracked against realistic baseline
+                  metrics rather than vanity promises.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* 4. Mapping V2V to Actual Services */}
+    <section
+      class="py-20 md:py-28 bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800"
+    >
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="text-center max-w-3xl mx-auto mb-14" data-aos="fade-up">
+          <span
+            class="font-mono text-xs text-teal-700 dark:text-brand-teal uppercase tracking-widest block mb-3 font-semibold"
+          >
+            From Framework to Execution
+          </span>
+          <h2
+            class="font-serif text-3xl md:text-5xl text-slate-900 dark:text-white leading-tight"
+          >
+            How is the V2V Framework applied across our services?
+          </h2>
+          <div
+            class="mt-6 p-6 rounded-xl bg-slate-50 dark:bg-slate-900 border-l-4 border-brand-teal text-left shadow-sm"
+          >
+            <p
+              class="font-sans text-base md:text-lg text-slate-800 dark:text-slate-200 leading-relaxed"
+            >
+              <strong>The Direct Answer:</strong> You do not hire "V2V" as a standalone
+              package. Instead, each phase is delivered through the specific service
+              that matches your organization's size, platform, and current bottlenecks,
+              whether you lead a public-private partnership or run a growing local
+              service business.
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-700 shadow-lg bg-white dark:bg-slate-900"
+          data-aos="fade-up"
+        >
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr
+                class="border-b border-slate-200 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-800"
+              >
+                <th
+                  scope="col"
+                  class="py-5 px-6 font-mono text-xs uppercase tracking-wider text-teal-700 dark:text-brand-teal font-semibold w-1/4"
+                >
+                  V2V Phase
+                </th>
+                <th
+                  scope="col"
+                  class="py-5 px-6 font-mono text-xs uppercase tracking-wider text-slate-600 dark:text-slate-300 w-2/5"
+                >
+                  What This Phase Solves
+                </th>
+                <th
+                  scope="col"
+                  class="py-5 px-6 font-mono text-xs uppercase tracking-wider text-slate-600 dark:text-slate-300 w-1/3"
+                >
+                  Services That Deliver It
+                </th>
+              </tr>
+            </thead>
+            <tbody
+              class="divide-y divide-slate-200 dark:divide-slate-700/60 text-sm"
+            >
+              {
+                serviceMapping.map((row) => (
+                  <tr>
+                    <td class="py-5 px-6 font-semibold text-slate-900 dark:text-white align-top">
+                      {row.phase}
+                    </td>
+                    <td class="py-5 px-6 text-slate-600 dark:text-slate-300 leading-relaxed align-top">
+                      {row.goal}
+                    </td>
+                    <td class="py-5 px-6 align-top">
+                      <ul class="space-y-2">
+                        {row.services.map((service) => (
+                          <li>
+                            <a
+                              href={service.href}
+                              class="inline-flex items-center gap-1.5 font-medium text-teal-700 dark:text-brand-teal hover:underline underline-offset-4"
+                            >
+                              <span>{service.label}</span>
+                              <ArrowRight class="w-3.5 h-3.5" />
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    {/* 5. Who It's For + How We Measure Success */}
+    <section
+      class="py-20 md:py-28 bg-slate-50 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800"
+    >
+      <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-10 lg:gap-12">
+        <div
+          class="p-8 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 space-y-5"
+          data-aos="fade-right"
+        >
+          <span
+            class="font-mono text-xs text-teal-700 dark:text-brand-teal uppercase tracking-widest block font-semibold"
+          >
+            Who It Serves
+          </span>
+          <h2 class="font-serif text-3xl text-slate-900 dark:text-white">
+            Who is the V2V Framework built for?
+          </h2>
+          <p
+            class="text-slate-600 dark:text-slate-300 leading-relaxed font-light"
+          >
+            V2V was built for non-profits, foundations, and public-private
+            partnerships where trust, accuracy, and stakeholder alignment carry
+            real weight. The exact same three-phase logic also scales cleanly
+            for small service-based businesses that want better local search and
+            AI visibility without wasting money on hype.
+          </p>
+          <ul
+            class="space-y-2.5 pt-3 border-t border-slate-200 dark:border-slate-700 text-sm text-slate-700 dark:text-slate-200"
+          >
+            <li class="flex items-start gap-2.5">
+              <CircleCheck
+                class="w-4 h-4 text-teal-700 dark:text-brand-teal shrink-0 mt-0.5"
+              />
+              <span
+                >Non-profits, foundations, and economic development teams</span
+              >
+            </li>
+            <li class="flex items-start gap-2.5">
+              <CircleCheck
+                class="w-4 h-4 text-teal-700 dark:text-brand-teal shrink-0 mt-0.5"
+              />
+              <span
+                >Public-private partnerships with complex stakeholder data</span
+              >
+            </li>
+            <li class="flex items-start gap-2.5">
+              <CircleCheck
+                class="w-4 h-4 text-teal-700 dark:text-brand-teal shrink-0 mt-0.5"
+              />
+              <span
+                >Local service businesses ready to move past starter templates</span
+              >
+            </li>
+          </ul>
+        </div>
+
+        <div
+          class="p-8 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 space-y-5"
+          data-aos="fade-left"
+        >
+          <span
+            class="font-mono text-xs text-teal-700 dark:text-brand-teal uppercase tracking-widest block font-semibold"
+          >
+            Practical Measurement
+          </span>
+          <h2 class="font-serif text-3xl text-slate-900 dark:text-white">
+            How do we measure success on a V2V implementation?
+          </h2>
+          <p
+            class="text-slate-600 dark:text-slate-300 leading-relaxed font-light"
+          >
+            No search agency can ethically guarantee rankings or AI citations.
+            Instead, we track concrete, controllable signals before and after
+            launch so you can see real progress grounded in data.
+          </p>
+          <ul
+            class="space-y-2.5 pt-3 border-t border-slate-200 dark:border-slate-700 text-sm text-slate-700 dark:text-slate-200"
+          >
+            <li class="flex items-start gap-2.5">
+              <CircleCheck
+                class="w-4 h-4 text-teal-700 dark:text-brand-teal shrink-0 mt-0.5"
+              />
+              <span
+                >Crawlability, indexing health, and custom schema coverage</span
+              >
+            </li>
+            <li class="flex items-start gap-2.5">
+              <CircleCheck
+                class="w-4 h-4 text-teal-700 dark:text-brand-teal shrink-0 mt-0.5"
+              />
+              <span
+                >Core Web Vitals speed, stability, and accessibility checks</span
+              >
+            </li>
+            <li class="flex items-start gap-2.5">
+              <CircleCheck
+                class="w-4 h-4 text-teal-700 dark:text-brand-teal shrink-0 mt-0.5"
+              />
+              <span
+                >Search Console impressions, Maps actions, and AI citation
+                spot-checks</span
+              >
+            </li>
+            <li class="flex items-start gap-2.5">
+              <CircleCheck
+                class="w-4 h-4 text-teal-700 dark:text-brand-teal shrink-0 mt-0.5"
+              />
+              <span
+                >Qualified calls, form submissions, and reduced click depth</span
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    {/* 6. Case Studies Showing V2V in Action */}
+    <section
+      class="py-20 md:py-28 bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800"
+    >
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="text-center max-w-3xl mx-auto mb-14" data-aos="fade-up">
+          <span
+            class="font-mono text-xs text-teal-700 dark:text-brand-teal uppercase tracking-widest block mb-3 font-semibold"
+          >
+            Proof in Practice
+          </span>
+          <h2
+            class="font-serif text-3xl md:text-5xl text-slate-900 dark:text-white leading-tight"
+          >
+            See the V2V Framework in action.
+          </h2>
+          <p
+            class="font-sans text-base md:text-lg text-slate-600 dark:text-slate-300 mt-4 font-light"
+          >
+            Two regional economic development platforms where clarity,
+            structure, and performance replaced legacy friction.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8">
+          {
+            caseStudies.map((study, index) => (
+              <article
+                class="rounded-2xl overflow-hidden bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col hover:border-brand-teal/60 transition-colors shadow-sm"
+                data-aos="fade-up"
+                data-aos-delay={index * 100}
+              >
+                <div class="aspect-[16/9] overflow-hidden bg-slate-200 dark:bg-slate-800">
+                  <Image
+                    src={study.image}
+                    alt={study.alt}
+                    widths={[400, 640, 880]}
+                    sizes="(max-width: 768px) 100vw, 560px"
+                    loading="lazy"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+                <div class="p-7 flex flex-col flex-1 justify-between space-y-5">
+                  <div class="space-y-3">
+                    <span class="font-mono text-[11px] uppercase tracking-widest text-teal-700 dark:text-brand-teal font-semibold">
+                      {study.tag}
+                    </span>
+                    <h3 class="font-serif text-2xl text-slate-900 dark:text-white leading-snug">
+                      {study.title}
+                    </h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-light">
+                      {study.summary}
+                    </p>
+                  </div>
+                  <a
+                    href={study.href}
+                    class="inline-flex items-center gap-1.5 text-sm font-semibold text-teal-700 dark:text-brand-teal hover:underline underline-offset-4"
+                  >
+                    <span>Read Case Study</span>
+                    <ExternalLink class="w-4 h-4" />
+                  </a>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    {/* 7. Visible FAQ Section (1:1 synced with FAQPage JSON-LD) */}
+    <section
+      class="py-20 md:py-28 bg-slate-50 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800"
+    >
+      <div class="max-w-4xl mx-auto px-6">
+        <div class="text-center mb-14" data-aos="fade-up">
+          <span
+            class="font-mono text-xs text-teal-700 dark:text-brand-teal uppercase tracking-widest block mb-3 font-semibold"
+          >
+            Straight Answers
+          </span>
+          <h2
+            class="font-serif text-3xl md:text-5xl text-slate-900 dark:text-white leading-tight"
+          >
+            Frequently asked questions about V2V.
+          </h2>
+        </div>
+
+        <div class="space-y-5">
+          {
+            faqs.map((item, index) => (
+              <div
+                class="p-6 md:p-8 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-brand-teal/50 transition-colors"
+                data-aos="fade-up"
+                data-aos-delay={index * 40}
+              >
+                <h3 class="text-lg md:text-xl font-bold text-slate-900 dark:text-white mb-3 flex items-start gap-3">
+                  <span class="text-teal-700 dark:text-brand-teal font-mono text-base mt-0.5 shrink-0">
+                    Q{index + 1}.
+                  </span>
+                  <span>{item.question}</span>
+                </h3>
+                <p class="text-slate-600 dark:text-slate-300 leading-relaxed font-light pl-8 text-sm md:text-base">
+                  {item.answer}
+                </p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    {/* 8. Dual-Pathway Closing CTA */}
+    <section
+      class="py-24 bg-slate-900 text-white relative overflow-hidden text-center"
+    >
+      <div
+        class="max-w-4xl mx-auto px-6 relative z-10 space-y-8"
+        data-aos="fade-up"
+      >
+        <h2 class="font-serif text-3xl md:text-5xl leading-tight">
+          Ready to put the V2V Framework to work for your organization?
+        </h2>
+        <p class="text-lg text-slate-300 font-light max-w-2xl mx-auto">
+          Choose the service track that fits where you are today.
+        </p>
+
+        <div class="flex flex-col sm:flex-row justify-center gap-4 pt-2">
+          <a
+            href="/services/HighStakesAudit"
+            class="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-brand-teal text-slate-950 font-semibold text-base hover:bg-brand-teal/90 transition-colors group"
+          >
+            <span>Institutional &amp; PPP Audit</span>
+            <ArrowRight
+              class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform"
+            />
+          </a>
+          <a
+            href="/services/small-business-seo-aeo"
+            class="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-slate-800 text-white font-semibold text-base border border-slate-700 hover:bg-slate-700/80 transition-colors"
+          >
+            Small Business SEO &amp; AEO
+          </a>
+          <a
+            href="/services/website-builder-customization"
+            class="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-slate-800 text-white font-semibold text-base border border-slate-700 hover:bg-slate-700/80 transition-colors"
+          >
+            Website Builder Customization
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+</Layout>

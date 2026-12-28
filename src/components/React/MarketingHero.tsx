@@ -134,7 +134,7 @@ export default function MarketingHero() {
                         </div>
                         <div className='flex flex-col items-center gap-y-2.5'>
                             <Button asChild className="h-14 px-8 bg-teal-700 text-white text-lg font-bold hover:bg-teal-800 transition-all duration-300 rounded-full shadow-lg hover:shadow-teal-700/25">
-                                <a href="/services/V2VFramework">The V2V Methodology</a>
+                                <a href="/v2v-framework">How We Work (V2V)</a>
                             </Button>
                             <p className='text-slate-700 text-[0.8rem]'>How we engineer institutional authority.</p>
                         </div>

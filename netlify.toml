@@ -38,6 +38,19 @@
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
 
+# Redirect legacy V2V service URL to the standalone framework page
+[[redirects]]
+  from = "/services/V2VFramework"
+  to = "/v2v-framework"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/V2VFramework/"
+  to = "/v2v-framework"
+  status = 301
+  force = true
+
 # Temporary Under Construction / Maintenance Redirects
 # 1. Allow access to the under construction page itself
 # [[redirects]]

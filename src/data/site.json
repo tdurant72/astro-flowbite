@@ -30,10 +30,6 @@
       "href": "/services",
       "subpages": [
         {
-          "title": "V2V Framework",
-          "href": "/services/V2VFramework"
-        },
-        {
           "title": "High-Stakes Audit",
           "href": "/services/HighStakesAudit"
         },
@@ -50,6 +46,10 @@
           "href": "/services/website-builder-customization"
         }
       ]
+    },
+    {
+      "title": "How We Work",
+      "href": "/v2v-framework"
     },
     {
       "title": "Blog",

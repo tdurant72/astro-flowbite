@@ -2,9 +2,9 @@
 > High-stakes digital architecture and institutional indexing for non-profits, foundations, and public-private partnerships. Specializing in Generative Engine Optimization (GEO) and Information Gain strategies.
 
 ## Core Frameworks
-- [V2V Framework](https://www.sublimeux.com/services/V2VFramework): A proprietary three-phase digital architecture system (Visibility, Trust, Velocity) for mission acceleration and institutional authority.
-- [Generative Engine Optimization (GEO)](https://www.sublimeux.com/services/V2VFramework): Advanced strategies for ensuring organizational missions are correctly synthesized and cited by AI agents like ChatGPT, Claude, and Gemini.
-- [Information Gain Strategy](https://www.sublimeux.com/services/V2VFramework): Methodology for engineering unique, non-derivative content metrics that AI models prioritize for "original data" citations.
+- [V2V Framework (How We Work)](https://www.sublimeux.com/v2v-framework): Our proprietary three-phase implementation framework (Visibility, Trust, Velocity) powering audits, digital architecture, local SEO, and AI search readiness.
+- [Generative Engine Optimization (GEO)](https://www.sublimeux.com/v2v-framework): Practical strategies for ensuring organizational missions and credentials are clearly understood and referenced by AI search tools like Google AI Mode, ChatGPT, Claude, and Perplexity.
+- [Information Gain Strategy](https://www.sublimeux.com/v2v-framework): Structuring unique, factual details and proof points that help search engines and readers verify authority.
 
 ## Key Services
 - [Small Business SEO & AEO](https://www.sublimeux.com/services/small-business-seo-aeo): Modern search and Answer Engine Optimization (AEO) for local craftsmen, contractors, and regional firms. Google Map 3-Pack grounding, entity schema fortification, and AI citation readiness to move from invisible to indispensable.

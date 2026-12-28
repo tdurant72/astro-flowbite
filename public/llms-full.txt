@@ -64,6 +64,6 @@ Tailored service for small service-based businesses outgrowing generic 5-page Go
 - Home: https://www.sublimeux.com
 - Small Business SEO & AEO: https://www.sublimeux.com/services/small-business-seo-aeo
 - Website Builder Customization: https://www.sublimeux.com/services/website-builder-customization
-- V2V Framework Details: https://www.sublimeux.com/services/V2VFramework
+- V2V Framework (How We Work): https://www.sublimeux.com/v2v-framework
 - Technical Audits: https://www.sublimeux.com/services/HighStakesAudit
 - Content Blueprint: https://www.sublimeux.com/services/ContentBlueprint
